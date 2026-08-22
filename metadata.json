@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.10.2",
+  "checkpoint_id": "01M0NVEKZFJZZKP97GMS7MARRR",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".env.example",
+    ".gitignore",
+    "civilization_os/README.md",
+    "civilization_os/agents/base.py",
+    "civilization_os/config.py",
+    "civilization_os/core/devin_client.py",
+    "civilization_os/data/world_seed.py",
+    "civilization_os/server.py",
+    "frontend/app.js",
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/src/App.jsx",
+    "frontend/src/api.js",
+    "frontend/src/components/AgentDetail.jsx",
+    "frontend/src/components/BuilderPanel.jsx",
+    "frontend/src/components/ControlStrip.jsx",
+    "frontend/src/components/EventFeed.jsx",
+    "frontend/src/components/Topbar.jsx",
+    "frontend/src/components/WorldMap.jsx",
+    "frontend/src/constants.js",
+    "frontend/src/flags.js",
+    "frontend/src/main.jsx",
+    "frontend/src/styles.css",
+    "frontend/styles.css",
+    "frontend/vite.config.js",
+    "tests/test_devin_client.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 490,
+    "cache_creation_tokens": 487843,
+    "cache_read_tokens": 55678320,
+    "output_tokens": 168598,
+    "api_call_count": 245
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "cli_version": "0.10.2",
+  "checkpoint_id": "01M0NVEKZFJZZKP97GMS7MARRR",
+  "session_id": "fca36e61-5dde-4ea0-9df0-a19543a63210",
+  "strategy": "manual-commit",
+  "created_at": "2026-08-22T23:03:51.394524Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".env.example",
+    ".gitignore",
+    "civilization_os/README.md",
+    "civilization_os/agents/base.py",
+    "civilization_os/config.py",
+    "civilization_os/core/devin_client.py",
+    "civilization_os/data/world_seed.py",
+    "civilization_os/server.py",
+    "frontend/app.js",
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/src/App.jsx",
+    "frontend/src/api.js",
+    "frontend/src/components/AgentDetail.jsx",
+    "frontend/src/components/BuilderPanel.jsx",
+    "frontend/src/components/ControlStrip.jsx",
+    "frontend/src/components/EventFeed.jsx",
+    "frontend/src/components/Topbar.jsx",
+    "frontend/src/components/WorldMap.jsx",
+    "frontend/src/constants.js",
+    "frontend/src/flags.js",
+    "frontend/src/main.jsx",
+    "frontend/src/styles.css",
+    "frontend/styles.css",
+    "frontend/vite.config.js",
+    "tests/test_devin_client.py"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5",
+  "turn_id": "4ea25aec8351",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 490,
+    "cache_creation_tokens": 487843,
+    "cache_read_tokens": 55678320,
+    "output_tokens": 168598,
+    "api_call_count": 245
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01BpHrn2CvYb5bgeNLSypaq8",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "claude-in-chrome"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "4ea25aec8351",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 547,
+        "end": 548,
+        "entry_ids": [
+          "02c787b7-3a52-4091-9928-e4ad223865c9"
+        ],
+        "tool_use_id": "toolu_01BpHrn2CvYb5bgeNLSypaq8"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01BpHrn2CvYb5bgeNLSypaq8"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: claude-in-chrome",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 1
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-08-22T23:03:51.222124Z",
+    "agent_lines": 3320,
+    "agent_removed": 755,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 3320,
+    "total_lines_changed": 4075,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 374,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88,
+        ".gemini/settings.json": 141,
+        ".github/hooks/entire.json": 61
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 374,
+      "user_lines_removed": 0,
+      "agent_lines_added": 3320,
+      "agent_lines_removed": 755,
+      "user_added_per_file": {
+        ".claude/settings.json": 84,
+        ".codex/hooks.json": 88,
+        ".gemini/settings.json": 141,
+        ".github/hooks/entire.json": 61
+      }
+    }
+  ]
+}
