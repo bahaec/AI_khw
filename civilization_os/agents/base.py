@@ -30,6 +30,7 @@ class BaseAgent:
         lat: Optional[float] = None,
         lon: Optional[float] = None,
         population: Optional[float] = None,
+        iso2: Optional[str] = None,
         brain: Optional[Brain] = None,
     ):
         self.id = agent_id
@@ -43,6 +44,7 @@ class BaseAgent:
         self.lat = lat
         self.lon = lon
         self.population = population
+        self.iso2 = iso2  # ISO 3166-1 alpha-2 code (lowercase), for flag rendering on the map
         self.brain = brain
 
         self.bus: Optional[MessageBus] = None
@@ -189,6 +191,7 @@ class BaseAgent:
             "population": self.population,
             "lat": self.lat,
             "lon": self.lon,
+            "iso2": self.iso2,
             "resources": {k: v.to_dict() for k, v in self.resources.items()},
             "thinking": self.thinking,
             "brain_kind": getattr(self.brain, "kind", "none"),

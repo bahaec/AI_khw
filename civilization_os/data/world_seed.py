@@ -60,6 +60,7 @@ class AgentSpec:
     lat: Optional[float] = None
     lon: Optional[float] = None
     population: Optional[float] = None
+    iso2: Optional[str] = None  # ISO 3166-1 alpha-2 (lowercase), for the map's country flags
 
 
 def _specs() -> List[AgentSpec]:
@@ -96,7 +97,7 @@ def _specs() -> List[AgentSpec]:
                 "capital": R(1800, 2000, 150, "B$"),
                 "energy": R(2600, 2800, 220, "TWh"),
             },
-            lat=50.85, lon=4.35,
+            lat=50.85, lon=4.35, iso2="eu",
         ),
 
         # ---------------------------------------------------------- USA ---
@@ -112,7 +113,7 @@ def _specs() -> List[AgentSpec]:
                 "semiconductors": R(52, 60, 5, "capacity index"),
                 "food": R(480, 500, 40, "Mt"),
             },
-            lat=39.83, lon=-98.58, population=335_000_000,
+            lat=39.83, lon=-98.58, population=335_000_000, iso2="us",
         ),
         AgentSpec(
             id="us-california", name="California", cls=StateAgent, level="state", parent_id="us-federal",
@@ -187,7 +188,7 @@ def _specs() -> List[AgentSpec]:
                 "energy": R(500, 550, 45, "TWh"),
                 "capital": R(4300, 4500, 340, "B$"),
             },
-            lat=51.17, lon=10.45, population=84_000_000,
+            lat=51.17, lon=10.45, population=84_000_000, iso2="de",
         ),
         AgentSpec(
             id="eu-france", name="France", cls=CountryAgent, level="country", parent_id="inst-eu",
@@ -198,7 +199,7 @@ def _specs() -> List[AgentSpec]:
                 "energy": R(560, 520, 60, "TWh"),
                 "capital": R(2900, 3000, 220, "B$"),
             },
-            lat=46.60, lon=1.89, population=68_000_000,
+            lat=46.60, lon=1.89, population=68_000_000, iso2="fr",
         ),
         AgentSpec(
             id="eu-italy", name="Italy", cls=CountryAgent, level="country", parent_id="inst-eu",
@@ -210,7 +211,7 @@ def _specs() -> List[AgentSpec]:
                 "food": R(58, 70, 5, "Mt"),
                 "capital": R(2050, 2100, 150, "B$"),
             },
-            lat=41.87, lon=12.57, population=59_000_000,
+            lat=41.87, lon=12.57, population=59_000_000, iso2="it",
         ),
         AgentSpec(
             id="eu-spain", name="Spain", cls=CountryAgent, level="country", parent_id="inst-eu",
@@ -222,7 +223,7 @@ def _specs() -> List[AgentSpec]:
                 "energy": R(230, 210, 30, "TWh"),
                 "capital": R(1450, 1500, 110, "B$"),
             },
-            lat=40.46, lon=-3.75, population=47_000_000,
+            lat=40.46, lon=-3.75, population=47_000_000, iso2="es",
         ),
         AgentSpec(
             id="eu-netherlands", name="Netherlands", cls=CountryAgent, level="country", parent_id="inst-eu",
@@ -234,7 +235,7 @@ def _specs() -> List[AgentSpec]:
                 "semiconductors": R(80, 60, 9, "capacity index"),
                 "capital": R(980, 1000, 80, "B$"),
             },
-            lat=52.13, lon=5.29, population=17_800_000,
+            lat=52.13, lon=5.29, population=17_800_000, iso2="nl",
         ),
 
         # --------------------------------------------------------- Asia ---
@@ -248,7 +249,7 @@ def _specs() -> List[AgentSpec]:
                 "capital": R(4100, 4200, 300, "B$"),
                 "energy": R(340, 360, 30, "TWh"),
             },
-            lat=36.20, lon=138.25, population=124_000_000,
+            lat=36.20, lon=138.25, population=124_000_000, iso2="jp",
         ),
         AgentSpec(
             id="asia-india", name="India", cls=CountryAgent, level="country", parent_id="region-asia",
@@ -261,7 +262,7 @@ def _specs() -> List[AgentSpec]:
                 "water": R(58, 75, 5, "km3"),
                 "food": R(300, 310, 26, "Mt"),
             },
-            lat=20.59, lon=78.96, population=1_428_000_000,
+            lat=20.59, lon=78.96, population=1_428_000_000, iso2="in",
         ),
         AgentSpec(
             id="asia-southkorea", name="South Korea", cls=CountryAgent, level="country", parent_id="region-asia",
@@ -273,7 +274,7 @@ def _specs() -> List[AgentSpec]:
                 "capital": R(1750, 1800, 130, "B$"),
                 "energy": R(300, 310, 26, "TWh"),
             },
-            lat=35.91, lon=127.77, population=51_700_000,
+            lat=35.91, lon=127.77, population=51_700_000, iso2="kr",
         ),
 
         # ------------------------------------------------------ Americas ---
@@ -287,7 +288,7 @@ def _specs() -> List[AgentSpec]:
                 "capital": R(2050, 2100, 150, "B$"),
                 "water": R(95, 90, 8, "km3"),
             },
-            lat=56.13, lon=-106.35, population=39_000_000,
+            lat=56.13, lon=-106.35, population=39_000_000, iso2="ca",
         ),
         AgentSpec(
             id="americas-mexico", name="Mexico", cls=CountryAgent, level="country", parent_id="region-americas",
@@ -299,7 +300,7 @@ def _specs() -> List[AgentSpec]:
                 "capital": R(1350, 1400, 100, "B$"),
                 "workforce": R(70, 65, 6, "capability index"),
             },
-            lat=23.63, lon=-102.55, population=128_000_000,
+            lat=23.63, lon=-102.55, population=128_000_000, iso2="mx",
         ),
         AgentSpec(
             id="americas-brazil", name="Brazil", cls=CountryAgent, level="country", parent_id="region-americas",
@@ -311,7 +312,7 @@ def _specs() -> List[AgentSpec]:
                 "water": R(140, 120, 12, "km3"),
                 "capital": R(2000, 2100, 150, "B$"),
             },
-            lat=-14.24, lon=-51.93, population=216_000_000,
+            lat=-14.24, lon=-51.93, population=216_000_000, iso2="br",
         ),
 
         # --------------------------------------------------------- Economic ---
@@ -392,7 +393,7 @@ def build_world(
             agent_id=spec.id, name=spec.name, kind=spec.cls.kind, parent_id=spec.parent_id,
             description=spec.description, objectives=spec.objectives, constraints=spec.constraints,
             resources=spec.resources, lat=spec.lat, lon=spec.lon, population=spec.population,
-            brain=brain,
+            iso2=spec.iso2, brain=brain,
         )
         agent.bind(bus, ledger, world)
         world.register(agent)

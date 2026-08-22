@@ -1,13 +1,20 @@
-"""Low-level HTTP client for the real Devin v1 API, plus a drop-in mock used
+"""Low-level HTTP client for the real Devin v3 API, plus a drop-in mock used
 when no API key is configured (or in tests) so the rest of Civilization OS
 never has to branch on "do we have Devin or not" -- it just talks to whatever
 implements `DevinClientProtocol`.
 
-Devin v1 reference (https://docs.devin.ai/api-reference/v1):
-  POST /v1/sessions                     -> create a session
-  GET  /v1/sessions/{session_id}        -> poll status / structured_output
-  POST /v1/sessions/{session_id}/message -> send a follow-up message
-Auth: `Authorization: Bearer <DEVIN_API_KEY>` (Personal API Key, apk_user_*)
+Devin v3 reference (https://docs.devin.ai/api-reference/v3/overview):
+  GET  /v3/self                                              -> who am I (org_id, user, principal_type)
+  POST /v3/organizations/{org_id}/sessions                   -> create a session
+  GET  /v3/organizations/{org_id}/sessions/{devin_id}         -> poll status / structured_output
+  GET  /v3/organizations/{org_id}/sessions/{devin_id}/messages -> message history
+  POST /v3/organizations/{org_id}/sessions/{devin_id}/messages -> send a follow-up message
+Auth: `Authorization: Bearer <DEVIN_API_KEY>` (a `cog_*` token -- either a personal
+access token or an org service-user key; the org_id is not known up front, so the
+client resolves it once via GET /v3/self and caches it).
+
+v1 is legacy/deprecated and personal-access-token keys are rejected by it, so
+everything here targets v3.
 """
 from __future__ import annotations
 
@@ -79,18 +86,41 @@ class DevinClientProtocol(Protocol):
         poll_interval: float = 3.0,
     ) -> SessionState: ...
 
+    async def whoami(self) -> Dict[str, Any]: ...
+
     async def aclose(self) -> None: ...
 
 
+def _map_status_enum(status: Optional[str], status_detail: Optional[str]) -> str:
+    """Translate v3's {status, status_detail} pair into the same small
+    vocabulary the rest of the codebase (and the tests) already speak:
+    'working' (in progress), 'blocked' (paused, needs a human), 'finished'
+    (done), 'expired' (errored out) -- so nothing downstream of SessionState
+    needs to know the real API's enum changed under it.
+    """
+    if status == "exit":
+        return "finished"
+    if status == "error":
+        return "expired"
+    if status == "suspended":
+        return "blocked"
+    return "working"  # new, claimed, running, resuming
+
+
 class DevinClient:
-    """Real Devin v1 API client backed by httpx.AsyncClient."""
+    """Real Devin v3 API client backed by httpx.AsyncClient.
+
+    v3 sessions are org-scoped (`/v3/organizations/{org_id}/sessions/...`) but
+    the API key alone doesn't tell us the org_id, so it's resolved lazily via
+    `GET /v3/self` on first use and cached for the client's lifetime.
+    """
 
     is_mock = False
 
     def __init__(
         self,
         api_key: str,
-        base_url: str = "https://api.devin.ai/v1",
+        base_url: str = "https://api.devin.ai",
         *,
         default_max_acu_limit: Optional[int] = None,
         max_concurrent_sessions: int = 4,
@@ -107,6 +137,32 @@ class DevinClient:
         # Caps how many Devin sessions this process will have in flight at once,
         # independent of how many agents want one -- protects against runaway ACU spend.
         self._semaphore = asyncio.Semaphore(max_concurrent_sessions)
+        self._org_id: Optional[str] = None
+        self._org_id_lock = asyncio.Lock()
+
+    async def _resolve_org_id(self) -> str:
+        if self._org_id is not None:
+            return self._org_id
+        async with self._org_id_lock:
+            if self._org_id is None:
+                who = await self.whoami()
+                org_id = who.get("org_id")
+                if not org_id:
+                    raise DevinAPIError(500, "GET /v3/self returned no org_id for this API key")
+                self._org_id = org_id
+        return self._org_id
+
+    async def whoami(self) -> Dict[str, Any]:
+        """GET /v3/self -- identity check for this API key (org_id, user_name,
+        principal_type). Used both to resolve the org_id for session calls and
+        to show a real "connected as ..." line on the dashboard. Opportunistically
+        caches org_id so a caller doesn't pay for it twice.
+        """
+        resp = await self._request("GET", "/v3/self")
+        data = resp.json()
+        if data.get("org_id"):
+            self._org_id = data["org_id"]
+        return data
 
     async def _request(self, method: str, path: str, **kwargs) -> httpx.Response:
         for attempt in range(4):
@@ -133,9 +189,11 @@ class DevinClient:
         title: Optional[str] = None,
         max_acu_limit: Optional[int] = None,
     ) -> SessionState:
-        payload: Dict[str, Any] = {"prompt": prompt, "idempotent": False}
+        org_id = await self._resolve_org_id()
+        payload: Dict[str, Any] = {"prompt": prompt}
         if structured_output_schema is not None:
             payload["structured_output_schema"] = structured_output_schema
+            payload["structured_output_required"] = True
         if tags:
             payload["tags"] = tags
         if title:
@@ -145,42 +203,53 @@ class DevinClient:
             payload["max_acu_limit"] = limit
 
         async with self._semaphore:
-            resp = await self._request("POST", "/sessions", json=payload)
+            resp = await self._request("POST", f"/v3/organizations/{org_id}/sessions", json=payload)
         data = resp.json()
         return SessionState(
             session_id=data["session_id"],
-            status="requested",
-            status_enum="working",
+            status=data.get("status", "new"),
+            status_enum="working",  # a session is never done the instant it's created
             url=data.get("url"),
         )
 
     async def get_session(self, session_id: str) -> SessionState:
-        resp = await self._request("GET", f"/sessions/{session_id}")
+        org_id = await self._resolve_org_id()
+        resp = await self._request("GET", f"/v3/organizations/{org_id}/sessions/{session_id}")
         data = resp.json()
-        messages = [
-            SessionMessage(
-                event_id=m.get("event_id", ""),
-                type=m.get("type", ""),
-                message=m.get("message", ""),
-                origin=m.get("origin"),
-                timestamp=m.get("timestamp"),
-            )
-            for m in data.get("messages", []) or []
-        ]
-        pr = data.get("pull_request") or {}
+        messages = await self._get_messages(org_id, session_id)
+        pull_requests = data.get("pull_requests") or []
         return SessionState(
             session_id=data["session_id"],
             status=data.get("status", "unknown"),
-            status_enum=data.get("status_enum"),
+            status_enum=_map_status_enum(data.get("status"), data.get("status_detail")),
             structured_output=data.get("structured_output"),
             messages=messages,
-            pull_request_url=pr.get("url"),
+            url=data.get("url"),
+            pull_request_url=(pull_requests[0].get("pr_url") if pull_requests else None),
         )
 
+    async def _get_messages(self, org_id: str, session_id: str) -> List[SessionMessage]:
+        resp = await self._request(
+            "GET", f"/v3/organizations/{org_id}/sessions/{session_id}/messages", params={"first": 200}
+        )
+        data = resp.json()
+        return [
+            SessionMessage(
+                event_id=m.get("event_id", ""),
+                type=m.get("source", ""),
+                message=m.get("message", ""),
+                origin=m.get("source"),
+                timestamp=str(m.get("created_at", "")),
+            )
+            for m in data.get("items", []) or []
+        ]
+
     async def send_message(self, session_id: str, message: str) -> None:
+        org_id = await self._resolve_org_id()
         async with self._semaphore:
             await self._request(
-                "POST", f"/sessions/{session_id}/message", json={"message": message}
+                "POST", f"/v3/organizations/{org_id}/sessions/{session_id}/messages",
+                json={"message": message},
             )
 
     async def wait_for_update(
@@ -280,6 +349,9 @@ class MockDevinClient:
         poll_interval: float = 3.0,
     ) -> SessionState:
         return await self.get_session(session_id)
+
+    async def whoami(self) -> Dict[str, Any]:
+        return {"principal_type": "mock", "user_name": "mock-devin", "org_id": "org-mock"}
 
     async def aclose(self) -> None:
         return None

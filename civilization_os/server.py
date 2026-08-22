@@ -24,20 +24,29 @@ from civilization_os.simulation import MISSIONS, Simulation
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("civilization_os.server")
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
 sim: Optional[Simulation] = None
+_devin_identity: Optional[Dict[str, Any]] = None
+_devin_identity_error: Optional[str] = None
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    global sim
+    global sim, _devin_identity, _devin_identity_error
     sim = Simulation(settings)
     await sim.start()
     logger.info(
         "Civilization OS started: %d agents, devin_live=%s, backed_levels=%s",
         len(sim.world.agents), settings.devin_live, sorted(settings.devin_backed_levels),
     )
+    if settings.devin_live:
+        try:
+            _devin_identity = await sim.client.whoami()
+            logger.info("Devin identity confirmed: %s", _devin_identity)
+        except Exception as exc:
+            _devin_identity_error = str(exc)
+            logger.warning("Devin whoami check failed: %s", exc)
     yield
     if sim is not None:
         await sim.pause()
@@ -109,6 +118,8 @@ async def devin_status() -> Dict[str, Any]:
         "max_concurrent_sessions": settings.devin_max_concurrent_sessions,
         "target_repo": settings.devin_target_repo,
         "active_builds": s.builder_agent.active_builds,
+        "identity": _devin_identity,
+        "identity_error": _devin_identity_error,
     }
 
 
@@ -195,8 +206,10 @@ async def ws_endpoint(websocket: WebSocket) -> None:
 
 
 # ---------------------------------------------------------------- static --
+# Serves the built React app (frontend/dist, produced by `npm run build`
+# inside frontend/) -- see frontend/README for the dev-server workflow.
 if FRONTEND_DIR.exists():
-    app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+    app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIR / "assets")), name="assets")
 
     @app.get("/")
     async def index() -> FileResponse:

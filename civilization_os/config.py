@@ -42,7 +42,7 @@ def _csv(name: str, default: str) -> set:
 @dataclass(frozen=True)
 class Settings:
     devin_api_key: str = field(default_factory=lambda: os.getenv("DEVIN_API_KEY", "").strip())
-    devin_base_url: str = field(default_factory=lambda: os.getenv("DEVIN_BASE_URL", "https://api.devin.ai/v1"))
+    devin_base_url: str = field(default_factory=lambda: os.getenv("DEVIN_BASE_URL", "https://api.devin.ai"))
     devin_target_repo: Optional[str] = field(default_factory=lambda: os.getenv("DEVIN_TARGET_REPO", "").strip() or None)
     devin_backed_levels: frozenset = field(
         default_factory=lambda: frozenset(_csv("DEVIN_BACKED_LEVELS", "global,institution"))

@@ -124,13 +124,20 @@ real v1 API, `MockDevinClient` as a network-free stand-in), so the entire
 system runs end-to-end for free with **zero API key configured** — every
 agent just uses `HeuristicBrain` and the builder reports `mode: "mock"`.
 
-### Devin API contract used (v1, legacy personal API key)
+### Devin API contract used (v3, org-scoped)
 ```
-POST /v1/sessions                      {prompt, structured_output_schema, max_acu_limit, tags, title}
-GET  /v1/sessions/{session_id}          -> status_enum, structured_output, messages[], pull_request
-POST /v1/sessions/{session_id}/message  {message}
-Authorization: Bearer <DEVIN_API_KEY>   (Personal API Key, apk_user_*)
+GET  /v3/self                                                  -> org_id, user_name, principal_type (identity check, org_id resolution)
+POST /v3/organizations/{org_id}/sessions                       {prompt, structured_output_schema, structured_output_required, max_acu_limit, tags, title}
+GET  /v3/organizations/{org_id}/sessions/{devin_id}             -> status, status_detail, structured_output, pull_requests[]
+GET  /v3/organizations/{org_id}/sessions/{devin_id}/messages    -> message history
+POST /v3/organizations/{org_id}/sessions/{devin_id}/messages    {message}
+Authorization: Bearer <DEVIN_API_KEY>   (a cog_* token -- personal access token or org service-user key)
 ```
+`org_id` isn't known up front, so `DevinClient` calls `GET /v3/self` once, caches the
+result, and reuses it for every session call after that (also surfaced on the
+dashboard as "connected as ..." so it's visible that Devin is really wired up,
+not just configured). v1/v2 are legacy and reject personal-access-token keys, so
+this implementation targets v3 exclusively.
 
 ### Cost & latency reality check
 Devin sessions are a real cloud sandbox running an autonomous engineer, not a
