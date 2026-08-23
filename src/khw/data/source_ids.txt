@@ -1,0 +1,7 @@
+# One source_id per line. Keep this registry synchronized with docs/data_sources.md.
+iso3166
+iso3166_2
+ocha_cod
+ipc
+faostat
+fts

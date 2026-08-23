@@ -1,0 +1,11 @@
+# code|name|country_iso3|aliases|source_id
+TR-01|Adana|TUR|Adana|iso3166_2
+TR-02|Adıyaman|TUR|Adiyaman|iso3166_2
+TR-27|Gaziantep|TUR|Gaziantep|iso3166_2
+TR-31|Hatay|TUR|Hatay|iso3166_2
+TR-46|Kahramanmaraş|TUR|Kahramanmaras,Kahramanmaraş|iso3166_2
+TR-63|Şanlıurfa|TUR|Sanliurfa,Şanlıurfa|iso3166_2
+SY02|Aleppo|SYR|Aleppo,Halab|ocha_cod
+SY07|Idleb|SYR|Idlib,Idleb|ocha_cod
+SY10|Homs|SYR|Homs|ocha_cod
+SY11|Rural Damascus|SYR|Rif Dimashq|ocha_cod

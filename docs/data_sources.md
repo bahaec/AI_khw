@@ -21,6 +21,16 @@ Cadence: dataset-dependent.
 Fields used: administrative-area names and OCHA p-codes.
 Quirks: names and p-codes can change between releases; each release must be dated.
 
+## ISO 3166-2 subdivision registry
+
+source_id: iso3166_2
+URL: https://www.iso.org/obp/ui/#iso:code:3166:TR
+Licence: ISO subdivision-code standard; cite the code record used.
+Cadence: update when the standard changes.
+Fields used: subdivision code and subdivision name.
+Quirks: these are ISO 3166-2 codes, not OCHA COD p-codes. They are temporary identity inputs
+until the OCHA COD mappings are added with the M2 ingestion work.
+
 ## IPC
 
 source_id: ipc

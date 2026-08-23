@@ -1,8 +1,7 @@
 """Provenance-bearing facts and controlled vocabularies."""
 
-import re
 from datetime import date, datetime
-from pathlib import Path
+from importlib import resources
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
@@ -26,12 +25,20 @@ UNITS = frozenset(
 )
 
 
-def _documented_source_ids() -> set[str]:
-    docs = Path(__file__).parents[3] / "docs" / "data_sources.md"
-    if not docs.exists():
-        return set()
-    text = docs.read_text(encoding="utf-8")
-    return set(re.findall(r"^source_id:\s*([a-z0-9_-]+)\s*$", text, re.MULTILINE))
+def _documented_source_ids() -> frozenset[str]:
+    """Load the packaged source registry, failing loudly if packaging is broken."""
+    try:
+        text = resources.files("khw.data").joinpath("source_ids.txt").read_text(encoding="utf-8")
+    except (FileNotFoundError, OSError, ModuleNotFoundError) as error:
+        raise RuntimeError(
+            "KHW source registry is missing or unreadable from the installed package"
+        ) from error
+    source_ids = frozenset(
+        line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")
+    )
+    if not source_ids:
+        raise RuntimeError("KHW source registry is empty or unreadable from the installed package")
+    return source_ids
 
 
 class Provenance(BaseModel):

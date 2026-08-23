@@ -1,0 +1,252 @@
+COK|184|Cook Islands|iso3166|associated territory; retain identity and require explicit policy
+# iso3|m49|canonical name|source_id|identity policy
+ABW|533|Aruba|iso3166|dependency; retain ISO identity and do not merge into the administering state
+AFG|004|Afghanistan|iso3166|UN member; ISO canonical identity
+AGO|024|Angola|iso3166|UN member; ISO canonical identity
+AIA|660|Anguilla|iso3166|dependency; retain ISO identity and do not merge into the administering state
+ALA|248|Åland Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+ALB|008|Albania|iso3166|UN member; ISO canonical identity
+AND|020|Andorra|iso3166|UN member; ISO canonical identity
+ARE|784|United Arab Emirates|iso3166|UN member; ISO canonical identity
+ARG|032|Argentina|iso3166|UN member; ISO canonical identity
+ARM|051|Armenia|iso3166|UN member; ISO canonical identity
+ASM|016|American Samoa|iso3166|dependency; retain ISO identity and do not merge into the administering state
+ATA|010|Antarctica|iso3166|special territory; retain ISO identity and never infer a country match
+ATF|260|French Southern Territories|iso3166|dependency; retain ISO identity and do not merge into the administering state
+ATG|028|Antigua and Barbuda|iso3166|UN member; ISO canonical identity
+AUS|036|Australia|iso3166|UN member; ISO canonical identity
+AUT|040|Austria|iso3166|UN member; ISO canonical identity
+AZE|031|Azerbaijan|iso3166|UN member; ISO canonical identity
+BDI|108|Burundi|iso3166|UN member; ISO canonical identity
+BEL|056|Belgium|iso3166|UN member; ISO canonical identity
+BEN|204|Benin|iso3166|UN member; ISO canonical identity
+BES|535|Bonaire, Sint Eustatius and Saba|iso3166|dependency; retain ISO identity and do not merge into the administering state
+BFA|854|Burkina Faso|iso3166|UN member; ISO canonical identity
+BGD|050|Bangladesh|iso3166|UN member; ISO canonical identity
+BGR|100|Bulgaria|iso3166|UN member; ISO canonical identity
+BHR|048|Bahrain|iso3166|UN member; ISO canonical identity
+BHS|044|Bahamas|iso3166|UN member; ISO canonical identity
+BIH|070|Bosnia and Herzegovina|iso3166|UN member; ISO canonical identity
+BLM|652|Saint Barthélemy|iso3166|dependency; retain ISO identity and do not merge into the administering state
+BLR|112|Belarus|iso3166|UN member; ISO canonical identity
+BLZ|084|Belize|iso3166|UN member; ISO canonical identity
+BMU|060|Bermuda|iso3166|dependency; retain ISO identity and do not merge into the administering state
+BOL|068|Bolivia, Plurinational State of|iso3166|UN member; ISO canonical identity
+BRA|076|Brazil|iso3166|UN member; ISO canonical identity
+BRB|052|Barbados|iso3166|UN member; ISO canonical identity
+BRN|096|Brunei Darussalam|iso3166|UN member; ISO canonical identity
+BTN|064|Bhutan|iso3166|UN member; ISO canonical identity
+BVT|074|Bouvet Island|iso3166|dependency; retain ISO identity and do not merge into the administering state
+BWA|072|Botswana|iso3166|UN member; ISO canonical identity
+CAF|140|Central African Republic|iso3166|UN member; ISO canonical identity
+CAN|124|Canada|iso3166|UN member; ISO canonical identity
+CCK|166|Cocos (Keeling) Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+CHE|756|Switzerland|iso3166|UN member; ISO canonical identity
+CHL|152|Chile|iso3166|UN member; ISO canonical identity
+CHN|156|China|iso3166|UN member; ISO canonical identity
+CIV|384|Côte d'Ivoire|iso3166|UN member; ISO canonical identity
+CMR|120|Cameroon|iso3166|UN member; ISO canonical identity
+COD|180|Democratic Republic of the Congo|iso3166|UN member; ISO canonical identity
+COG|178|Republic of the Congo|iso3166|UN member; ISO canonical identity
+COL|170|Colombia|iso3166|UN member; ISO canonical identity
+COM|174|Comoros|iso3166|UN member; ISO canonical identity
+CPV|132|Cabo Verde|iso3166|UN member; ISO canonical identity
+CRI|188|Costa Rica|iso3166|UN member; ISO canonical identity
+CUB|192|Cuba|iso3166|UN member; ISO canonical identity
+CUW|531|Curaçao|iso3166|dependency; retain ISO identity and do not merge into the administering state
+CXR|162|Christmas Island|iso3166|dependency; retain ISO identity and do not merge into the administering state
+CYM|136|Cayman Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+CYP|196|Cyprus|iso3166|UN member; ISO canonical identity
+CZE|203|Czechia|iso3166|UN member; ISO canonical identity
+DEU|276|Germany|iso3166|UN member; ISO canonical identity
+DJI|262|Djibouti|iso3166|UN member; ISO canonical identity
+DMA|212|Dominica|iso3166|UN member; ISO canonical identity
+DNK|208|Denmark|iso3166|UN member; ISO canonical identity
+DOM|214|Dominican Republic|iso3166|UN member; ISO canonical identity
+DZA|012|Algeria|iso3166|UN member; ISO canonical identity
+ECU|218|Ecuador|iso3166|UN member; ISO canonical identity
+EGY|818|Egypt|iso3166|UN member; ISO canonical identity
+ERI|232|Eritrea|iso3166|UN member; ISO canonical identity
+ESH|732|Western Sahara|iso3166|disputed territory; retain identity, require explicit source-backed policy
+ESP|724|Spain|iso3166|UN member; ISO canonical identity
+EST|233|Estonia|iso3166|UN member; ISO canonical identity
+ETH|231|Ethiopia|iso3166|UN member; ISO canonical identity
+FIN|246|Finland|iso3166|UN member; ISO canonical identity
+FJI|242|Fiji|iso3166|UN member; ISO canonical identity
+FLK|238|Falkland Islands (Malvinas)|iso3166|disputed/dependent territory; retain identity and require explicit policy
+FRA|250|France|iso3166|UN member; ISO canonical identity
+FRO|234|Faroe Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+FSM|583|Micronesia, Federated States of|iso3166|UN member; ISO canonical identity
+GAB|266|Gabon|iso3166|UN member; ISO canonical identity
+GBR|826|United Kingdom|iso3166|UN member; ISO canonical identity
+GEO|268|Georgia|iso3166|UN member; ISO canonical identity
+GGY|831|Guernsey|iso3166|dependency; retain ISO identity and do not merge into the administering state
+GHA|288|Ghana|iso3166|UN member; ISO canonical identity
+GIB|292|Gibraltar|iso3166|dependent territory; retain identity and require explicit policy
+GIN|324|Guinea|iso3166|UN member; ISO canonical identity
+GLP|312|Guadeloupe|iso3166|dependency; retain ISO identity and do not merge into the administering state
+GMB|270|Gambia|iso3166|UN member; ISO canonical identity
+GNB|624|Guinea-Bissau|iso3166|UN member; ISO canonical identity
+GNQ|226|Equatorial Guinea|iso3166|UN member; ISO canonical identity
+GRC|300|Greece|iso3166|UN member; ISO canonical identity
+GRD|308|Grenada|iso3166|UN member; ISO canonical identity
+GRL|304|Greenland|iso3166|dependency; retain ISO identity and do not merge into the administering state
+GTM|320|Guatemala|iso3166|UN member; ISO canonical identity
+GUF|254|French Guiana|iso3166|dependency; retain ISO identity and do not merge into the administering state
+GUM|316|Guam|iso3166|dependency; retain ISO identity and do not merge into the administering state
+GUY|328|Guyana|iso3166|UN member; ISO canonical identity
+HKG|344|Hong Kong|iso3166|dependent territory; retain identity and require explicit policy
+HMD|334|Heard Island and McDonald Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+HND|340|Honduras|iso3166|UN member; ISO canonical identity
+HRV|191|Croatia|iso3166|UN member; ISO canonical identity
+HTI|332|Haiti|iso3166|UN member; ISO canonical identity
+HUN|348|Hungary|iso3166|UN member; ISO canonical identity
+IDN|360|Indonesia|iso3166|UN member; ISO canonical identity
+IMN|833|Isle of Man|iso3166|dependency; retain ISO identity and do not merge into the administering state
+IND|356|India|iso3166|UN member; ISO canonical identity
+IOT|086|British Indian Ocean Territory|iso3166|dependency; retain ISO identity and do not merge into the administering state
+IRL|372|Ireland|iso3166|UN member; ISO canonical identity
+IRN|364|Iran, Islamic Republic of|iso3166|UN member; ISO canonical identity
+IRQ|368|Iraq|iso3166|UN member; ISO canonical identity
+ISL|352|Iceland|iso3166|UN member; ISO canonical identity
+ISR|376|Israel|iso3166|UN member; ISO canonical identity
+ITA|380|Italy|iso3166|UN member; ISO canonical identity
+JAM|388|Jamaica|iso3166|UN member; ISO canonical identity
+JEY|832|Jersey|iso3166|dependency; retain ISO identity and do not merge into the administering state
+JOR|400|Jordan|iso3166|UN member; ISO canonical identity
+JPN|392|Japan|iso3166|UN member; ISO canonical identity
+KAZ|398|Kazakhstan|iso3166|UN member; ISO canonical identity
+KEN|404|Kenya|iso3166|UN member; ISO canonical identity
+KGZ|417|Kyrgyzstan|iso3166|UN member; ISO canonical identity
+KHM|116|Cambodia|iso3166|UN member; ISO canonical identity
+KIR|296|Kiribati|iso3166|UN member; ISO canonical identity
+KNA|659|Saint Kitts and Nevis|iso3166|UN member; ISO canonical identity
+KOR|410|Republic of Korea|iso3166|UN member; ISO canonical identity
+KWT|414|Kuwait|iso3166|UN member; ISO canonical identity
+LAO|418|Lao People's Democratic Republic|iso3166|UN member; ISO canonical identity
+LBN|422|Lebanon|iso3166|UN member; ISO canonical identity
+LBR|430|Liberia|iso3166|UN member; ISO canonical identity
+LBY|434|Libya|iso3166|UN member; ISO canonical identity
+LCA|662|Saint Lucia|iso3166|UN member; ISO canonical identity
+LIE|438|Liechtenstein|iso3166|UN member; ISO canonical identity
+LKA|144|Sri Lanka|iso3166|UN member; ISO canonical identity
+LSO|426|Lesotho|iso3166|UN member; ISO canonical identity
+LTU|440|Lithuania|iso3166|UN member; ISO canonical identity
+LUX|442|Luxembourg|iso3166|UN member; ISO canonical identity
+LVA|428|Latvia|iso3166|UN member; ISO canonical identity
+MAC|446|Macao|iso3166|dependent territory; retain identity and require explicit policy
+MAF|663|Saint Martin (French part)|iso3166|dependency; retain ISO identity and do not merge into the administering state
+MAR|504|Morocco|iso3166|UN member; ISO canonical identity
+MCO|492|Monaco|iso3166|UN member; ISO canonical identity
+MDA|498|Republic of Moldova|iso3166|UN member; ISO canonical identity
+MDG|450|Madagascar|iso3166|UN member; ISO canonical identity
+MDV|462|Maldives|iso3166|UN member; ISO canonical identity
+MEX|484|Mexico|iso3166|UN member; ISO canonical identity
+MHL|584|Marshall Islands|iso3166|UN member; ISO canonical identity
+MKD|807|North Macedonia|iso3166|UN member; ISO canonical identity
+MLI|466|Mali|iso3166|UN member; ISO canonical identity
+MLT|470|Malta|iso3166|UN member; ISO canonical identity
+MMR|104|Myanmar|iso3166|UN member; ISO canonical identity
+MNE|499|Montenegro|iso3166|UN member; ISO canonical identity
+MNG|496|Mongolia|iso3166|UN member; ISO canonical identity
+MNP|580|Northern Mariana Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+MOZ|508|Mozambique|iso3166|UN member; ISO canonical identity
+MRT|478|Mauritania|iso3166|UN member; ISO canonical identity
+MSR|500|Montserrat|iso3166|dependency; retain ISO identity and do not merge into the administering state
+MTQ|474|Martinique|iso3166|dependency; retain ISO identity and do not merge into the administering state
+MUS|480|Mauritius|iso3166|UN member; ISO canonical identity
+MWI|454|Malawi|iso3166|UN member; ISO canonical identity
+MYS|458|Malaysia|iso3166|UN member; ISO canonical identity
+MYT|175|Mayotte|iso3166|dependency; retain ISO identity and do not merge into the administering state
+NAM|516|Namibia|iso3166|UN member; ISO canonical identity
+NCL|540|New Caledonia|iso3166|dependency; retain ISO identity and do not merge into the administering state
+NER|562|Niger|iso3166|UN member; ISO canonical identity
+NFK|574|Norfolk Island|iso3166|dependency; retain ISO identity and do not merge into the administering state
+NGA|566|Nigeria|iso3166|UN member; ISO canonical identity
+NIC|558|Nicaragua|iso3166|UN member; ISO canonical identity
+NIU|570|Niue|iso3166|associated territory; retain identity and require explicit policy
+NLD|528|Netherlands|iso3166|UN member; ISO canonical identity
+NOR|578|Norway|iso3166|UN member; ISO canonical identity
+NPL|524|Nepal|iso3166|UN member; ISO canonical identity
+NRU|520|Nauru|iso3166|UN member; ISO canonical identity
+NZL|554|New Zealand|iso3166|UN member; ISO canonical identity
+OMN|512|Oman|iso3166|UN member; ISO canonical identity
+PAK|586|Pakistan|iso3166|UN member; ISO canonical identity
+PAN|591|Panama|iso3166|UN member; ISO canonical identity
+PCN|612|Pitcairn|iso3166|dependency; retain ISO identity and do not merge into the administering state
+PER|604|Peru|iso3166|UN member; ISO canonical identity
+PHL|608|Philippines|iso3166|UN member; ISO canonical identity
+PLW|585|Palau|iso3166|UN member; ISO canonical identity
+PNG|598|Papua New Guinea|iso3166|UN member; ISO canonical identity
+POL|616|Poland|iso3166|UN member; ISO canonical identity
+PRI|630|Puerto Rico|iso3166|dependent territory; retain identity and require explicit policy
+PRK|408|Democratic People's Republic of Korea|iso3166|UN member; ISO canonical identity
+PRT|620|Portugal|iso3166|UN member; ISO canonical identity
+PRY|600|Paraguay|iso3166|UN member; ISO canonical identity
+PSE|275|Palestine|iso3166|disputed/dependent territory; retain identity and require explicit policy
+PYF|258|French Polynesia|iso3166|dependency; retain ISO identity and do not merge into the administering state
+QAT|634|Qatar|iso3166|UN member; ISO canonical identity
+REU|638|Réunion|iso3166|dependency; retain ISO identity and do not merge into the administering state
+ROU|642|Romania|iso3166|UN member; ISO canonical identity
+RUS|643|Russian Federation|iso3166|UN member; ISO canonical identity
+RWA|646|Rwanda|iso3166|UN member; ISO canonical identity
+SAU|682|Saudi Arabia|iso3166|UN member; ISO canonical identity
+SDN|729|Sudan|iso3166|UN member; ISO canonical identity
+SEN|686|Senegal|iso3166|UN member; ISO canonical identity
+SGP|702|Singapore|iso3166|UN member; ISO canonical identity
+SGS|239|South Georgia and the South Sandwich Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+SHN|654|Saint Helena, Ascension and Tristan da Cunha|iso3166|dependency; retain ISO identity and do not merge into the administering state
+SJM|744|Svalbard and Jan Mayen|iso3166|dependency; retain ISO identity and do not merge into the administering state
+SLB|090|Solomon Islands|iso3166|UN member; ISO canonical identity
+SLE|694|Sierra Leone|iso3166|UN member; ISO canonical identity
+SLV|222|El Salvador|iso3166|UN member; ISO canonical identity
+SMR|674|San Marino|iso3166|UN member; ISO canonical identity
+SOM|706|Somalia|iso3166|UN member; ISO canonical identity
+SPM|666|Saint Pierre and Miquelon|iso3166|dependency; retain ISO identity and do not merge into the administering state
+SRB|688|Serbia|iso3166|UN member; ISO canonical identity
+SSD|728|South Sudan|iso3166|UN member; ISO canonical identity
+STP|678|Sao Tome and Principe|iso3166|UN member; ISO canonical identity
+SUR|740|Suriname|iso3166|UN member; ISO canonical identity
+SVK|703|Slovakia|iso3166|UN member; ISO canonical identity
+SVN|705|Slovenia|iso3166|UN member; ISO canonical identity
+SWE|752|Sweden|iso3166|UN member; ISO canonical identity
+SWZ|748|Eswatini|iso3166|UN member; ISO canonical identity
+SXM|534|Sint Maarten|iso3166|dependency; retain ISO identity and do not merge into the administering state
+SYC|690|Seychelles|iso3166|UN member; ISO canonical identity
+SYR|760|Syrian Arab Republic|iso3166|UN member; ISO canonical identity
+TCA|796|Turks and Caicos Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+TCD|148|Chad|iso3166|UN member; ISO canonical identity
+TGO|768|Togo|iso3166|UN member; ISO canonical identity
+THA|764|Thailand|iso3166|UN member; ISO canonical identity
+TJK|762|Tajikistan|iso3166|UN member; ISO canonical identity
+TKL|772|Tokelau|iso3166|dependency; retain ISO identity and do not merge into the administering state
+TKM|795|Turkmenistan|iso3166|UN member; ISO canonical identity
+TLS|626|Timor-Leste|iso3166|UN member; ISO canonical identity
+TON|776|Tonga|iso3166|UN member; ISO canonical identity
+TTO|780|Trinidad and Tobago|iso3166|UN member; ISO canonical identity
+TUN|788|Tunisia|iso3166|UN member; ISO canonical identity
+TUR|792|Türkiye|iso3166|UN member; ISO canonical identity
+TUV|798|Tuvalu|iso3166|UN member; ISO canonical identity
+TWN|158|Taiwan|iso3166|disputed/dependent territory; retain identity and require explicit policy
+TZA|834|United Republic of Tanzania|iso3166|UN member; ISO canonical identity
+UGA|800|Uganda|iso3166|UN member; ISO canonical identity
+UKR|804|Ukraine|iso3166|UN member; ISO canonical identity
+UMI|581|United States Minor Outlying Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+URY|858|Uruguay|iso3166|UN member; ISO canonical identity
+USA|840|United States|iso3166|UN member; ISO canonical identity
+UZB|860|Uzbekistan|iso3166|UN member; ISO canonical identity
+VAT|336|Holy See|iso3166|observer; retain identity and do not merge into Italy
+VCT|670|Saint Vincent and the Grenadines|iso3166|UN member; ISO canonical identity
+VEN|862|Venezuela|iso3166|UN member; ISO canonical identity
+VGB|092|British Virgin Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+VIR|850|United States Virgin Islands|iso3166|dependency; retain ISO identity and do not merge into the administering state
+VNM|704|Viet Nam|iso3166|UN member; ISO canonical identity
+VUT|548|Vanuatu|iso3166|UN member; ISO canonical identity
+WLF|876|Wallis and Futuna|iso3166|dependency; retain ISO identity and do not merge into the administering state
+WSM|882|Samoa|iso3166|UN member; ISO canonical identity
+XKX|999|Kosovo|iso3166|disputed territory; retain identity and require explicit policy
+YEM|887|Yemen|iso3166|UN member; ISO canonical identity
+ZAF|710|South Africa|iso3166|UN member; ISO canonical identity
+ZMB|894|Zambia|iso3166|UN member; ISO canonical identity
+ZWE|716|Zimbabwe|iso3166|UN member; ISO canonical identity
+SML|998|Somaliland|iso3166|disputed territory; retain identity and require explicit policy

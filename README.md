@@ -69,6 +69,11 @@ docs/             source catalogue and architecture decisions
 tests/            schema, identity, store, and CLI acceptance tests
 ```
 
+Administrative identity coverage is global, while M1's admin1 table intentionally contains
+only a handful of provinces for the case country, not global admin coverage. Turkish rows use
+ISO 3166-2 codes and Syrian rows use OCHA COD p-codes; broader OCHA COD ingestion is an M2
+deliverable.
+
 Future ingestion adapters belong in `src/khw/ingest/`, feasibility in `feasibility/`, matching
 in `matcher/`, and agent review in `agents/` when those milestones begin. Do not add those
 features to M1.

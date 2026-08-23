@@ -8,7 +8,7 @@ from rich.console import Console
 from rich.table import Table
 
 from khw.config import get_settings
-from khw.ids import country_sources, supported_countries
+from khw.ids import country_sources, resolve_country, supported_countries
 from khw.store.db import Database
 from khw.store.queries import country_status, fact_rows, table_counts
 
@@ -25,6 +25,10 @@ def inspect(
     ] = False,
     db_path: Annotated[
         Path | None, typer.Option("--db-path", help="Override the configured DuckDB path")
+    ] = None,
+    iso3: Annotated[
+        str | None,
+        typer.Option("--iso3", help="Show full identity and source detail for one country"),
     ] = None,
 ) -> None:
     """Inspect the current store; empty tables are valid and explicitly labelled."""
@@ -48,28 +52,48 @@ def inspect(
             facts.add_row(*(str(value) for value in row))
         console.print(facts)
 
-        if countries:
+        if countries or iso3 is not None:
             console.print(
                 "Identity is global; per-source data and age columns are awaiting ingestion."
             )
-            country_table = Table(title="Global identity and ingestion coverage")
-            headings = (
-                "ISO3",
-                "Country",
-                "M49",
-                "Aliases",
-                "Identity policy",
-                "Identity source",
-                "IPC data",
-                "IPC age",
-                "FAOSTAT data",
-                "FAOSTAT age",
-                "FTS data",
-                "FTS age",
-            )
-            for heading in headings:
-                country_table.add_column(heading)
-            for identity, country in zip(country_sources(), supported_countries(), strict=True):
+            identity_by_iso = {identity.iso3: identity for identity in country_sources()}
+            country_by_iso = {country.iso3: country for country in supported_countries()}
+            if iso3 is not None:
+                canonical = resolve_country(iso3)
+                if canonical is None:
+                    raise typer.BadParameter("unknown or ambiguous ISO3, name, or alias")
+                selected = [identity_by_iso[canonical]]
+                detailed = True
+            else:
+                selected = list(identity_by_iso.values())
+                detailed = False
+            if detailed:
+                detail_headings = (
+                    "ISO3",
+                    "Country",
+                    "M49",
+                    "Aliases",
+                    "Identity policy",
+                    "Identity source",
+                    "IPC data",
+                    "IPC age",
+                    "FAOSTAT data",
+                    "FAOSTAT age",
+                    "FTS data",
+                    "FTS age",
+                )
+                country_table = Table(title="Country identity and ingestion detail")
+                country_table.add_column("Field", no_wrap=True)
+                country_table.add_column("Value", overflow="fold")
+            else:
+                country_table = Table(title="Global identity coverage")
+                country_table.add_column("ISO3", width=3, no_wrap=True)
+                country_table.add_column("Country", overflow="ellipsis")
+                country_table.add_column("M49", width=3, no_wrap=True)
+                country_table.add_column("Identity source", width=9, no_wrap=True)
+                country_table.add_column("Data status", width=10, no_wrap=True)
+            for identity in selected:
+                country = country_by_iso[identity.iso3]
                 row = country_status(
                     database.connection,
                     identity.iso3,
@@ -78,7 +102,13 @@ def inspect(
                     ", ".join(country.names[1:]),
                     identity.policy,
                 )
-                country_table.add_row(*(str(value) for value in row))
+                if detailed:
+                    for heading, value in zip(detail_headings, row, strict=True):
+                        country_table.add_row(heading, str(value))
+                else:
+                    country_table.add_row(
+                        str(row[0]), str(row[1]), str(row[2]), str(row[5]), str(row[6])
+                    )
             console.print(country_table)
 
 

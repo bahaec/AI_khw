@@ -2,8 +2,11 @@
 
 import re
 import unicodedata
+from collections.abc import Mapping
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 
 from pydantic import BaseModel, ConfigDict
 
@@ -40,6 +43,16 @@ class AdminIdentity(BaseModel):
     source_id: str
 
 
+@dataclass(frozen=True)
+class IdentityIndex:
+    """Immutable indexes built together from the committed mapping tables."""
+
+    countries: tuple[CountryIdentity, ...]
+    admins: tuple[AdminIdentity, ...]
+    country_aliases: Mapping[str, tuple[str, ...]]
+    admin_aliases: Mapping[tuple[str, str], tuple[str, ...]]
+
+
 def _normalise(raw: str) -> str:
     decomposed = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", decomposed.casefold()).strip()
@@ -54,9 +67,10 @@ def _rows(path: Path) -> list[list[str]]:
 
 
 @lru_cache(maxsize=1)
-def country_identities() -> tuple[CountryIdentity, ...]:
+def _identity_index() -> IdentityIndex:
     identities: dict[str, CountryIdentity] = {}
-    aliases: dict[str, list[str]] = {}
+    country_alias_map: dict[str, list[str]] = {}
+    aliases_by_iso: dict[str, list[str]] = {}
     for iso3, m49, name, source_id, policy in _rows(_COUNTRIES):
         identities[iso3] = CountryIdentity(
             iso3=iso3,
@@ -65,62 +79,71 @@ def country_identities() -> tuple[CountryIdentity, ...]:
             source_id=source_id,
             policy=policy,
         )
-        aliases.setdefault(_normalise(name), []).append(iso3)
+        country_alias_map.setdefault(_normalise(name), []).append(iso3)
     for raw, candidates, _source_id in _rows(_ALIASES):
         for candidate in candidates.split(","):
             if candidate in identities:
-                aliases.setdefault(_normalise(raw), []).append(candidate)
-    result: list[CountryIdentity] = []
-    for identity in identities.values():
-        names = tuple(
-            raw
-            for raw, candidates, _source_id in _rows(_ALIASES)
-            if identity.iso3 in candidates.split(",")
+                country_alias_map.setdefault(_normalise(raw), []).append(candidate)
+                aliases_by_iso.setdefault(candidate, []).append(raw)
+    countries = tuple(
+        sorted(
+            (
+                identity.model_copy(
+                    update={"aliases": tuple(aliases_by_iso.get(identity.iso3, []))}
+                )
+                for identity in identities.values()
+            ),
+            key=lambda item: item.iso3,
         )
-        result.append(identity.model_copy(update={"aliases": names}))
-    _country_aliases.update({key: tuple(sorted(set(value))) for key, value in aliases.items()})
-    return tuple(sorted(result, key=lambda item: item.iso3))
-
-
-_country_aliases: dict[str, tuple[str, ...]] = {}
-
-
-@lru_cache(maxsize=1)
-def admin_identities() -> tuple[AdminIdentity, ...]:
-    result = []
+    )
+    admins: list[AdminIdentity] = []
+    admin_aliases: dict[tuple[str, str], list[str]] = {}
     for code, name, country_iso3, aliases, source_id in _rows(_ADMIN1):
-        result.append(
-            AdminIdentity(
-                code=code,
-                name=name,
-                country_iso3=country_iso3,
-                aliases=tuple(aliases.split(",")),
-                source_id=source_id,
-            )
+        identity = AdminIdentity(
+            code=code,
+            name=name,
+            country_iso3=country_iso3,
+            aliases=tuple(aliases.split(",")),
+            source_id=source_id,
         )
-    return tuple(sorted(result, key=lambda item: item.code))
+        admins.append(identity)
+        for alias in (identity.name, *identity.aliases):
+            admin_aliases.setdefault((country_iso3, _normalise(alias)), []).append(code)
+    return IdentityIndex(
+        countries=countries,
+        admins=tuple(sorted(admins, key=lambda item: item.code)),
+        country_aliases=MappingProxyType(
+            {key: tuple(sorted(set(value))) for key, value in country_alias_map.items()}
+        ),
+        admin_aliases=MappingProxyType(
+            {key: tuple(sorted(set(value))) for key, value in admin_aliases.items()}
+        ),
+    )
+
+
+def country_identities() -> tuple[CountryIdentity, ...]:
+    return _identity_index().countries
+
+
+def admin_identities() -> tuple[AdminIdentity, ...]:
+    return _identity_index().admins
 
 
 def resolve_country(raw: str) -> str | None:
     """Resolve an exact sourced alias; ambiguity and unknown values return ``None``."""
-    country_identities()
     key = _normalise(raw)
-    candidates = _country_aliases.get(key, ())
+    candidates = _identity_index().country_aliases.get(key, ())
     return candidates[0] if len(candidates) == 1 else None
 
 
 def resolve_admin1(raw: str, country: str) -> str | None:
     """Resolve an administrative area within a resolved country, never by fuzzy match."""
-    country_iso3 = resolve_country(country)
-    if country_iso3 is None:
+    index = _identity_index()
+    country_candidates = index.country_aliases.get(_normalise(country), ())
+    if len(country_candidates) != 1:
         return None
-    key = _normalise(raw)
-    candidates = [
-        identity.code
-        for identity in admin_identities()
-        if identity.country_iso3 == country_iso3
-        and key in {_normalise(identity.name), *(_normalise(alias) for alias in identity.aliases)}
-    ]
+    country_iso3 = country_candidates[0]
+    candidates = index.admin_aliases.get((country_iso3, _normalise(raw)), ())
     return candidates[0] if len(candidates) == 1 else None
 
 
