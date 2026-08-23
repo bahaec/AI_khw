@@ -87,11 +87,11 @@ def inspect(
                 country_table.add_column("Value", overflow="fold")
             else:
                 country_table = Table(title="Global identity coverage")
-                country_table.add_column("ISO3", width=3, no_wrap=True)
-                country_table.add_column("Country", overflow="ellipsis")
-                country_table.add_column("M49", width=3, no_wrap=True)
-                country_table.add_column("Identity source", width=9, no_wrap=True)
-                country_table.add_column("Data status", width=10, no_wrap=True)
+                country_table.add_column("ISO3", width=5, no_wrap=True)
+                country_table.add_column("Country", width=30, no_wrap=True, overflow="ellipsis")
+                country_table.add_column("M49", width=5, no_wrap=True)
+                country_table.add_column("Identity source", width=11, no_wrap=True)
+                country_table.add_column("Data status", width=20, no_wrap=True)
             for identity in selected:
                 country = country_by_iso[identity.iso3]
                 row = country_status(
