@@ -1,0 +1,42 @@
+# Minimal keyword -> MITRE ATT&CK mapping used for offline technique tagging.
+techniques:
+  - technique_id: T1110
+    name: Brute Force
+    tactic: Credential Access
+    keywords: [brute force, password spray, failed logon, credential stuffing, many failed]
+  - technique_id: T1078
+    name: Valid Accounts
+    tactic: Defense Evasion
+    keywords: [impossible travel, unusual logon, suspicious sign-in, new country logon]
+  - technique_id: T1003
+    name: OS Credential Dumping
+    tactic: Credential Access
+    keywords: [lsass, mimikatz, credential dump, sekurlsa, procdump]
+  - technique_id: T1059.001
+    name: PowerShell
+    tactic: Execution
+    keywords: [powershell, encodedcommand, invoke-expression, iex, downloadstring]
+  - technique_id: T1071.001
+    name: Web Protocols
+    tactic: Command and Control
+    keywords: [beacon, c2, http callback, periodic connection]
+  - technique_id: T1048
+    name: Exfiltration Over Alternative Protocol
+    tactic: Exfiltration
+    keywords: [exfil, large upload, data transfer, paste site]
+  - technique_id: T1566
+    name: Phishing
+    tactic: Initial Access
+    keywords: [phish, malicious attachment, suspicious link]
+  - technique_id: T1053
+    name: Scheduled Task/Job
+    tactic: Persistence
+    keywords: [scheduled task, schtasks, cron job, persistence]
+  - technique_id: T1486
+    name: Data Encrypted for Impact
+    tactic: Impact
+    keywords: [ransomware, mass file encryption, shadow copy delete, vssadmin]
+  - technique_id: T1046
+    name: Network Service Discovery
+    tactic: Discovery
+    keywords: [port scan, network scan, nmap, service discovery]

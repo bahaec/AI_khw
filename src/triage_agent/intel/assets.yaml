@@ -1,0 +1,56 @@
+# Offline stand-in for a CMDB / identity provider. Fabricated sample data.
+hosts:
+  fin-db-01:
+    criticality: critical
+    role: finance database
+    internet_exposed: false
+    owner: finance-platform
+    tags: [pci, crown-jewel]
+    patch_level: current
+  build-agent-07:
+    criticality: high
+    role: CI/CD build agent
+    internet_exposed: true
+    owner: platform-eng
+    tags: [supply-chain]
+    patch_level: current
+  wks-jdoe:
+    criticality: low
+    role: developer workstation
+    internet_exposed: false
+    owner: engineering
+    tags: []
+    patch_level: behind-30d
+  kiosk-lobby-2:
+    criticality: low
+    role: lobby kiosk
+    internet_exposed: false
+    owner: facilities
+    tags: [shared-account]
+    patch_level: current
+
+users:
+  svc_backup:
+    privileged: true
+    type: service_account
+    department: infrastructure
+    mfa_enrolled: false
+    interactive_logon_expected: false
+  jdoe:
+    privileged: false
+    type: employee
+    department: engineering
+    mfa_enrolled: true
+    interactive_logon_expected: true
+  a.admin:
+    privileged: true
+    type: employee
+    department: it-operations
+    mfa_enrolled: true
+    interactive_logon_expected: true
+  contractor42:
+    privileged: false
+    type: contractor
+    department: external
+    mfa_enrolled: true
+    interactive_logon_expected: true
