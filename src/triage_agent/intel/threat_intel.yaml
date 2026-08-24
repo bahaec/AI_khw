@@ -1,0 +1,60 @@
+# Offline stand-in for a threat-intel platform (MISP / OpenCTI / VirusTotal).
+# Everything here is fabricated sample data for local development and tests.
+ips:
+  198.51.100.24:
+    verdict: malicious
+    score: 92
+    labels: [cobalt-strike-c2, apt-infra]
+    first_seen: "2026-05-02"
+    sources: [internal-sinkhole, community-feed]
+  203.0.113.77:
+    verdict: suspicious
+    score: 61
+    labels: [tor-exit-node]
+    first_seen: "2026-01-19"
+    sources: [tor-project]
+  192.0.2.10:
+    verdict: benign
+    score: 5
+    labels: [corporate-vpn-egress]
+    sources: [cmdb]
+  185.220.101.5:
+    verdict: malicious
+    score: 85
+    labels: [credential-stuffing, bulletproof-hosting]
+    sources: [community-feed]
+
+domains:
+  updates-microsft-cdn.com:
+    verdict: malicious
+    score: 88
+    labels: [typosquat, malware-staging]
+    registered_days_ago: 6
+  paste.example-share.net:
+    verdict: suspicious
+    score: 55
+    labels: [paste-site, exfil-capable]
+    registered_days_ago: 900
+  telemetry.internal.corp:
+    verdict: benign
+    score: 2
+    labels: [internal-service]
+    registered_days_ago: 2200
+
+hashes:
+  d0f1c5a8b3e94f27a1d6c0b8e5f43219a7c8d9e0f1a2b3c4d5e6f7081920aabb:
+    verdict: malicious
+    score: 95
+    labels: [mimikatz, credential-dumper]
+    detection_ratio: "58/72"
+  1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809:
+    verdict: benign
+    score: 3
+    labels: [signed-microsoft-binary]
+    detection_ratio: "0/72"
+
+geo:
+  198.51.100.24: {country: RU, city: Saint Petersburg, asn: AS64500, org: Bulletproof Hosting LLC}
+  203.0.113.77: {country: NL, city: Amsterdam, asn: AS64501, org: Tor Exit Relay}
+  185.220.101.5: {country: DE, city: Frankfurt, asn: AS64502, org: Anonymous Hosting}
+  192.0.2.10: {country: DE, city: Munich, asn: AS64503, org: Contoso Corporate Egress}

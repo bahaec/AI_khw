@@ -1,0 +1,77 @@
+[
+  {
+    "alert_id": "ALRT-1001",
+    "@timestamp": "2026-08-21T02:14:33Z",
+    "source": "edr",
+    "rule": "Credential dumping via LSASS access",
+    "severity": "high",
+    "message": "Process accessed lsass.exe memory and wrote a dump file",
+    "hostname": "fin-db-01",
+    "username": "svc_backup",
+    "process_name": "rundll32.exe",
+    "commandline": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll MiniDump 712 C:\\temp\\lsass.dmp full",
+    "sha256": "d0f1c5a8b3e94f27a1d6c0b8e5f43219a7c8d9e0f1a2b3c4d5e6f7081920aabb",
+    "source_ip": "10.20.4.15"
+  },
+  {
+    "alert_id": "ALRT-1002",
+    "@timestamp": "2026-08-21T03:02:10Z",
+    "source": "firewall",
+    "rule": "Periodic beacon to known C2 infrastructure",
+    "severity": "medium",
+    "message": "Regular 60s HTTP callback observed to external host",
+    "hostname": "build-agent-07",
+    "source_ip": "10.20.9.7",
+    "destination_ip": "198.51.100.24",
+    "dns_query": "updates-microsft-cdn.com"
+  },
+  {
+    "alert_id": "ALRT-1003",
+    "@timestamp": "2026-08-21T07:45:02Z",
+    "source": "identity-provider",
+    "rule": "Password spray against multiple accounts",
+    "severity": "medium",
+    "message": "412 failed logon attempts across 87 accounts in 10 minutes",
+    "source_ip": "185.220.101.5",
+    "username": "contractor42"
+  },
+  {
+    "alert_id": "ALRT-1004",
+    "@timestamp": "2026-08-21T09:12:44Z",
+    "source": "proxy",
+    "rule": "Upload to paste site",
+    "severity": "low",
+    "message": "Large data transfer to paste site over HTTPS",
+    "hostname": "wks-jdoe",
+    "username": "jdoe",
+    "source_ip": "10.20.31.44",
+    "dns_query": "paste.example-share.net"
+  },
+  {
+    "alert_id": "ALRT-1005",
+    "@timestamp": "2026-08-21T11:20:07Z",
+    "source": "edr",
+    "rule": "Signed binary telemetry upload",
+    "severity": "low",
+    "message": "Routine telemetry upload by a signed Microsoft binary",
+    "hostname": "kiosk-lobby-2",
+    "process_name": "MsMpEng.exe",
+    "sha256": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+    "dns_query": "telemetry.internal.corp",
+    "source_ip": "192.0.2.10"
+  },
+  {
+    "alert_id": "ALRT-1006",
+    "@timestamp": "2026-08-21T13:37:55Z",
+    "source": "edr",
+    "rule": "Encoded PowerShell execution with hidden window",
+    "severity": "high",
+    "message": "PowerShell launched with an encoded command and hidden window style",
+    "hostname": "wks-jdoe",
+    "username": "jdoe",
+    "process_name": "powershell.exe",
+    "commandline": "powershell.exe -nop -w hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoA",
+    "source_ip": "10.20.31.44",
+    "destination_ip": "203.0.113.77"
+  }
+]
