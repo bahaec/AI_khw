@@ -95,3 +95,45 @@ def test_load_alerts_reports_bad_json(tmp_path: Path) -> None:
 def test_load_alerts_missing_path(tmp_path: Path) -> None:
     with pytest.raises(IngestError, match="no such file"):
         load_alerts(tmp_path / "nope.json")
+
+
+def test_load_alerts_rejects_non_object_entries(tmp_path: Path) -> None:
+    file = tmp_path / "strings.json"
+    file.write_text('["a", "b"]')
+    with pytest.raises(IngestError, match="entry 1 is str"):
+        load_alerts(file)
+
+
+def test_load_alerts_rejects_non_list_container(tmp_path: Path) -> None:
+    file = tmp_path / "wrapped.json"
+    file.write_text('{"alerts": "nope"}')
+    with pytest.raises(IngestError, match="expected a list of alerts"):
+        load_alerts(file)
+
+
+def test_normalize_record_coerces_scalar_values() -> None:
+    alert = normalize_record(
+        {"alert_id": 42, "rule": "numeric fields", "srcip": 1234567, "dstport": 445},
+        fallback_id="x-1",
+    )
+    assert alert.id == "42"
+    assert alert.src_ip == "1234567"
+
+
+def test_normalize_record_drops_nested_values() -> None:
+    alert = normalize_record(
+        {"alert_id": "N-1", "rule": "nested", "username": {"name": "jdoe"}, "hostname": ["h1"]},
+        fallback_id="x-1",
+    )
+    assert alert.user is None
+    assert alert.host is None
+    assert alert.raw["username"] == {"name": "jdoe"}
+
+
+def test_load_alerts_handles_ragged_csv_rows(tmp_path: Path) -> None:
+    file = tmp_path / "ragged.csv"
+    file.write_text("alert_id,rule,srcip\nR1,short\nR2,long,10.0.0.1,extra\n")
+    alerts = load_alerts(file)
+    assert [a.id for a in alerts] == ["R1", "R2"]
+    assert alerts[0].src_ip is None
+    assert alerts[1].src_ip == "10.0.0.1"

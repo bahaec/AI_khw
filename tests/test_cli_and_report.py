@@ -88,3 +88,13 @@ def test_cli_tools_and_show() -> None:
     assert show_result.exit_code == 0
     assert "ALRT-1001" in show_result.output
     assert "asset_lookup" in show_result.output
+
+
+def test_cli_run_rejects_unknown_provider() -> None:
+    result = runner.invoke(app, ["run", SAMPLES, "--provider", "bogus"])
+    assert result.exit_code == 2
+
+
+def test_cli_show_keeps_severity_tag() -> None:
+    result = runner.invoke(app, ["show", SAMPLES])
+    assert "[high]" in result.output

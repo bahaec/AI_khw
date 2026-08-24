@@ -6,6 +6,7 @@ import json
 from collections import Counter
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from .models import Disposition, TriageResult, Verdict
@@ -80,7 +81,7 @@ def print_table(results: list[TriageResult], console: Console | None = None) -> 
             f"{result.confidence:.2f}",
             result.disposition.value,
             ", ".join(t.technique_id for t in result.mitre) or "-",
-            result.summary,
+            escape(result.summary),
         )
     console.print(table)
 

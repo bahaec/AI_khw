@@ -54,8 +54,16 @@ def run(
         error_console.print(f"[yellow]No alerts found in {source}[/]")
         raise typer.Exit(code=1)
 
-    agent = TriageAgent(reasoner=build_reasoner(provider, model))
+    try:
+        agent = TriageAgent(reasoner=build_reasoner(provider, model))
+    except ValueError as exc:
+        error_console.print(f"[bold red]Invalid provider:[/] {exc}")
+        raise typer.Exit(code=2) from exc
     results = [r for r in agent.triage_all(loaded) if r.risk_score >= min_risk]
+    if not results and min_risk > 0:
+        error_console.print(
+            f"[yellow]0 of {len(loaded)} alert(s) scored at or above risk {min_risk}[/]"
+        )
 
     rendered = {"json": to_json, "markdown": to_markdown}.get(output_format)
     if rendered is not None:
@@ -102,9 +110,11 @@ def show(
         error_console.print(f"[bold red]Failed to load alerts:[/] {exc}")
         raise typer.Exit(code=2) from exc
     for alert in loaded:
-        console.print(f"[bold]{alert.id}[/] {alert.summary_line()}")
+        console.print(f"[bold]{alert.id}[/] ", end="")
+        console.print(alert.summary_line(), markup=False, highlight=False)
         for name, arguments in plan_tool_calls(alert, registry):
-            console.print(f"    → {name}({', '.join(f'{k}={v}' for k, v in arguments.items())})")
+            rendered_args = ", ".join(f"{k}={v}" for k, v in arguments.items())
+            console.print(f"    → {name}({rendered_args})", markup=False, highlight=False)
 
 
 if __name__ == "__main__":
